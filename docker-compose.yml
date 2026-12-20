@@ -1,0 +1,8 @@
+services:
+  homekeep:
+    build: .
+    image: homekeep:latest
+    container_name: homekeep
+    ports:
+      - "8080:80"
+    restart: unless-stopped

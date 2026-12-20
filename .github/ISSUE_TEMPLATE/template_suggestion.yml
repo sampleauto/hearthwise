@@ -1,0 +1,30 @@
+name: Starter template suggestion
+description: Suggest a common maintenance task to add to the starter templates
+labels: [template]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Task name
+      placeholder: e.g. Descale coffee maker
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [HVAC, Plumbing, Safety, Appliances, Exterior, Yard, Other]
+    validations:
+      required: true
+  - type: input
+    id: interval
+    attributes:
+      label: How often?
+      placeholder: e.g. Every 3 months
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Tips or sources
+      description: A short practical note, and a link to a manufacturer or safety source if you have one.
