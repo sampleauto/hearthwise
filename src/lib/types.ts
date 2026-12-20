@@ -46,7 +46,7 @@ export interface Appliance {
   createdAt: string;
 }
 
-export interface HomekeepData {
+export interface HearthwiseData {
   tasks: Task[];
   completions: Completion[];
   appliances: Appliance[];

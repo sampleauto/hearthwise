@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { BackupError, createBackup, parseBackup } from "./backup";
 import { buildSampleData } from "./sample";
-import type { HomekeepData } from "./types";
+import type { HearthwiseData } from "./types";
 
 let counter = 0;
 const makeId = () => `id-${++counter}`;
 const now = new Date("2025-06-15T00:00:00Z");
 
-function sample(): HomekeepData {
+function sample(): HearthwiseData {
   return buildSampleData("2025-06-15", makeId, now);
 }
 
@@ -24,7 +24,7 @@ describe("backup round trip", () => {
 
   it("stamps the format, version and export time", () => {
     const backup = createBackup({ tasks: [], completions: [], appliances: [] }, now);
-    expect(backup.format).toBe("homekeep-backup");
+    expect(backup.format).toBe("hearthwise-backup");
     expect(backup.version).toBe(1);
     expect(backup.exportedAt).toBe("2025-06-15T00:00:00.000Z");
   });
@@ -38,8 +38,8 @@ describe("parseBackup", () => {
   });
 
   it("rejects other JSON files", () => {
-    expect(() => parseBackup("[]")).toThrow("not a Homekeep backup");
-    expect(() => parseBackup('{"tasks": []}')).toThrow("not a Homekeep backup");
+    expect(() => parseBackup("[]")).toThrow("not a Hearthwise backup");
+    expect(() => parseBackup('{"tasks": []}')).toThrow("not a Hearthwise backup");
   });
 
   it("rejects backups from newer versions", () => {
@@ -47,7 +47,7 @@ describe("parseBackup", () => {
   });
 
   it("treats missing lists as empty", () => {
-    expect(parseBackup('{"format":"homekeep-backup","version":1}')).toEqual({
+    expect(parseBackup('{"format":"hearthwise-backup","version":1}')).toEqual({
       tasks: [],
       completions: [],
       appliances: [],
@@ -85,7 +85,7 @@ describe("parseBackup", () => {
 
   it("fills in optional fields", () => {
     const text = backupText({
-      format: "homekeep-backup",
+      format: "hearthwise-backup",
       version: 1,
       tasks: [
         {

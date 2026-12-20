@@ -5,14 +5,14 @@ import {
   type Appliance,
   type Area,
   type Completion,
-  type HomekeepData,
+  type HearthwiseData,
   type Task,
 } from "./types";
 
-export const BACKUP_FORMAT = "homekeep-backup";
+export const BACKUP_FORMAT = "hearthwise-backup";
 export const BACKUP_VERSION = 1;
 
-export interface Backup extends HomekeepData {
+export interface Backup extends HearthwiseData {
   format: typeof BACKUP_FORMAT;
   version: typeof BACKUP_VERSION;
   exportedAt: string;
@@ -22,7 +22,7 @@ export class BackupError extends Error {
   override name = "BackupError";
 }
 
-export function createBackup(data: HomekeepData, now: Date): Backup {
+export function createBackup(data: HearthwiseData, now: Date): Backup {
   return {
     format: BACKUP_FORMAT,
     version: BACKUP_VERSION,
@@ -143,7 +143,7 @@ function assertUniqueIds(items: { id: string }[], label: string) {
  * Validates a backup file's text and returns clean data. Links to missing
  * appliances are dropped, and completions of missing tasks are skipped.
  */
-export function parseBackup(text: string): HomekeepData {
+export function parseBackup(text: string): HearthwiseData {
   let raw: unknown;
   try {
     raw = JSON.parse(text);
@@ -151,11 +151,11 @@ export function parseBackup(text: string): HomekeepData {
     throw new BackupError("This file is not valid JSON.");
   }
   if (!isObject(raw) || raw.format !== BACKUP_FORMAT) {
-    throw new BackupError("This file is not a Homekeep backup.");
+    throw new BackupError("This file is not a Hearthwise backup.");
   }
   if (typeof raw.version !== "number" || raw.version > BACKUP_VERSION) {
     throw new BackupError(
-      "This backup was made by a newer version of Homekeep. Update and try again.",
+      "This backup was made by a newer version of Hearthwise. Update and try again.",
     );
   }
 

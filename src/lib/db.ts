@@ -1,10 +1,10 @@
 /**
- * A small promise wrapper around IndexedDB. Everything Homekeep stores lives
+ * A small promise wrapper around IndexedDB. Everything Hearthwise stores lives
  * in this one database in the user's browser; nothing is ever sent anywhere.
  */
-import type { Appliance, Completion, HomekeepData, Task } from "./types";
+import type { Appliance, Completion, HearthwiseData, Task } from "./types";
 
-const DB_NAME = "homekeep";
+const DB_NAME = "hearthwise";
 const DB_VERSION = 1;
 
 interface StoreTypes {
@@ -52,7 +52,7 @@ function openDB(): Promise<IDBDatabase> {
   return dbPromise;
 }
 
-export async function loadAll(): Promise<HomekeepData> {
+export async function loadAll(): Promise<HearthwiseData> {
   const db = await openDB();
   const tx = db.transaction(STORES, "readonly");
   const [tasks, completions, appliances] = await Promise.all([
@@ -85,7 +85,7 @@ export async function remove(ids: Partial<Record<StoreName, string[]>>) {
 }
 
 /** Replaces everything (used by restore and "erase all data"). */
-export async function replaceAll(data: HomekeepData) {
+export async function replaceAll(data: HearthwiseData) {
   const db = await openDB();
   const tx = db.transaction(STORES, "readwrite");
   for (const name of STORES) {

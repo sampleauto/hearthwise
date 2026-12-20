@@ -1,9 +1,9 @@
 import { addDays, addMonths, addYears, type ISODate } from "./dates";
 import { TEMPLATES } from "./templates";
-import type { Appliance, Completion, HomekeepData, Task } from "./types";
+import type { Appliance, Completion, HearthwiseData, Task } from "./types";
 
 /** Demo data relative to `today`, so the app shows a realistic mix of statuses. */
-export function buildSampleData(today: ISODate, makeId: () => string, now: Date): HomekeepData {
+export function buildSampleData(today: ISODate, makeId: () => string, now: Date): HearthwiseData {
   const createdAt = now.toISOString();
   const appliance = (a: Omit<Appliance, "id" | "createdAt">): Appliance => ({
     ...a,

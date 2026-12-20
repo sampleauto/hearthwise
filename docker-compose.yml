@@ -1,8 +1,8 @@
 services:
-  homekeep:
+  hearthwise:
     build: .
-    image: homekeep:latest
-    container_name: homekeep
+    image: hearthwise:latest
+    container_name: hearthwise
     ports:
       - "8080:80"
     restart: unless-stopped

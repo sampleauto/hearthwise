@@ -30,7 +30,7 @@ function useRoute(): Route {
 }
 
 type Theme = "system" | "light" | "dark";
-const THEME_KEY = "homekeep:theme";
+const THEME_KEY = "hearthwise:theme";
 
 function useTheme(): [Theme, () => void] {
   const [theme, setTheme] = useState<Theme>(
@@ -81,11 +81,11 @@ export default function App() {
       </a>
       <header className="topbar">
         <div className="topbar-inner">
-          <a className="brand" href="#/tasks" aria-label="Homekeep home">
+          <a className="brand" href="#/tasks" aria-label="Hearthwise home">
             <span className="brand-mark">
               <Icon name="house" size={20} />
             </span>
-            <span className="brand-name">Homekeep</span>
+            <span className="brand-name">Hearthwise</span>
           </a>
           <nav aria-label="Main">
             <ul className="nav" role="list">
@@ -140,8 +140,8 @@ export default function App() {
 
       <footer className="footer">
         <p>
-          <Icon name="lock" size={14} /> Your data never leaves your device. Homekeep has no server,
-          no accounts and no tracking.
+          <Icon name="lock" size={14} /> Your data never leaves your device. Hearthwise has no
+          server, no accounts and no tracking.
         </p>
       </footer>
 

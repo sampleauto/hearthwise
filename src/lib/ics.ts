@@ -67,7 +67,7 @@ export function buildCalendar(items: readonly CalendarItem[], today: ISODate, no
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Homekeep//Home maintenance//EN",
+    "PRODID:-//Hearthwise//Home maintenance//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "X-WR-CALNAME:Home maintenance",
@@ -82,7 +82,7 @@ export function buildCalendar(items: readonly CalendarItem[], today: ISODate, no
       .join("\n\n");
     lines.push(
       "BEGIN:VEVENT",
-      `UID:task-${item.id}@homekeep`,
+      `UID:task-${item.id}@hearthwise`,
       `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${icsDate(date)}`,
       `DTEND;VALUE=DATE:${icsDate(addDays(date, 1))}`,

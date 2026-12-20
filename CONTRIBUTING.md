@@ -1,10 +1,10 @@
-# Contributing to Homekeep
+# Contributing to Hearthwise
 
-Thanks for helping! Homekeep is a small, friendly project, and every contribution counts: bug reports, new starter templates, design polish, docs and code.
+Thanks for helping! Hearthwise is a small, friendly project, and every contribution counts: bug reports, new starter templates, design polish, docs and code.
 
 ## Ground rules
 
-- Homekeep is **local-first**. Features must work without a server or account, and data must never leave the user's device unless they export it themselves.
+- Hearthwise is **local-first**. Features must work without a server or account, and data must never leave the user's device unless they export it themselves.
 - Keep it a consumer app for people looking after their homes.
 - Be kind. Assume good intent and help newcomers.
 
@@ -52,4 +52,4 @@ Templates live in [`src/lib/templates.ts`](src/lib/templates.ts). Give each one 
 
 ## Reporting bugs and ideas
 
-Use the [issue templates](https://github.com/sampleauto/homekeep/issues/new/choose). For bugs, include your browser and steps to reproduce. Please don't attach a backup file with personal details.
+Use the [issue templates](https://github.com/sampleauto/hearthwise/issues/new/choose). For bugs, include your browser and steps to reproduce. Please don't attach a backup file with personal details.

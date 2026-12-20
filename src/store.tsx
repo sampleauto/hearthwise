@@ -11,7 +11,13 @@ import * as db from "./lib/db";
 import { maxISODate, todayISO, type ISODate } from "./lib/dates";
 import { nextDueDate, taskStatus, type TaskStatus } from "./lib/recurrence";
 import { buildSampleData } from "./lib/sample";
-import { newId, type Appliance, type Completion, type HomekeepData, type Task } from "./lib/types";
+import {
+  newId,
+  type Appliance,
+  type Completion,
+  type HearthwiseData,
+  type Task,
+} from "./lib/types";
 
 export interface TaskView extends Task {
   dueDate: ISODate;
@@ -30,7 +36,7 @@ interface Store {
   ready: boolean;
   error: string | null;
   today: ISODate;
-  data: HomekeepData;
+  data: HearthwiseData;
   tasks: TaskView[];
   addTasks(tasks: Task[], completions?: Completion[]): Promise<void>;
   updateTask(task: Task): Promise<void>;
@@ -39,11 +45,11 @@ interface Store {
   deleteCompletion(id: string): Promise<void>;
   saveAppliance(appliance: Appliance): Promise<void>;
   deleteAppliance(id: string): Promise<void>;
-  replaceAll(data: HomekeepData): Promise<void>;
+  replaceAll(data: HearthwiseData): Promise<void>;
   loadSample(): Promise<void>;
 }
 
-const EMPTY: HomekeepData = { tasks: [], completions: [], appliances: [] };
+const EMPTY: HearthwiseData = { tasks: [], completions: [], appliances: [] };
 const StoreContext = createContext<Store | null>(null);
 
 function useToday(): ISODate {
@@ -62,7 +68,7 @@ function useToday(): ISODate {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [data, setData] = useState<HomekeepData>(EMPTY);
+  const [data, setData] = useState<HearthwiseData>(EMPTY);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const today = useToday();
@@ -76,7 +82,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       .catch((err: unknown) => {
         console.error(err);
         setError(
-          "Homekeep could not open its storage. Private browsing modes sometimes block IndexedDB.",
+          "Hearthwise could not open its storage. Private browsing modes sometimes block IndexedDB.",
         );
         setReady(true);
       });
@@ -175,7 +181,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [data.tasks],
   );
 
-  const replaceAll = useCallback(async (next: HomekeepData) => {
+  const replaceAll = useCallback(async (next: HearthwiseData) => {
     await db.replaceAll(next);
     setData(next);
   }, []);

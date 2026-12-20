@@ -1,16 +1,16 @@
 <div align="center">
 
-# Homekeep
+# Hearthwise
 
 **A local-first home maintenance tracker. Your data never leaves your device.**
 
 Never forget the furnace filter, the smoke detector test or the gutters again.
 
-[Live demo](https://example.com/homekeep) _(coming soon)_ · [Quick start](#quick-start) · [Roadmap](#roadmap) · [Contributing](CONTRIBUTING.md)
+[Live demo](https://example.com/hearthwise) _(coming soon)_ · [Quick start](#quick-start) · [Roadmap](#roadmap) · [Contributing](CONTRIBUTING.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png" />
-  <img alt="Homekeep showing recurring maintenance tasks sorted by due date, with overdue, due soon and on track counts" src="docs/screenshot-light.png" width="900" />
+  <img alt="Hearthwise showing recurring maintenance tasks sorted by due date, with overdue, due soon and on track counts" src="docs/screenshot-light.png" width="900" />
 </picture>
 
 </div>
@@ -27,7 +27,7 @@ Never forget the furnace filter, the smoke detector test or the gutters again.
 
 ## Your data stays local
 
-Homekeep has no backend, no accounts, no analytics and no tracking. Everything is stored in your browser with IndexedDB, and **your data never leaves your device**. The app is a set of static files, so you can host it anywhere or run it on your own machine.
+Hearthwise has no backend, no accounts, no analytics and no tracking. Everything is stored in your browser with IndexedDB, and **your data never leaves your device**. The app is a set of static files, so you can host it anywhere or run it on your own machine.
 
 Because data lives in one browser, export a backup now and then (see [Backup and restore](#backup-and-restore)).
 
@@ -38,8 +38,8 @@ Because data lives in one browser, export a backup now and then (see [Backup and
 Requires Node 24 and pnpm 11.
 
 ```sh
-git clone https://github.com/sampleauto/homekeep.git
-cd homekeep
+git clone https://github.com/sampleauto/hearthwise.git
+cd hearthwise
 pnpm install
 pnpm dev
 ```
@@ -49,8 +49,8 @@ Open http://localhost:5173.
 ### With Docker
 
 ```sh
-git clone https://github.com/sampleauto/homekeep.git
-cd homekeep
+git clone https://github.com/sampleauto/hearthwise.git
+cd hearthwise
 docker compose up -d
 ```
 
@@ -60,7 +60,7 @@ Open http://localhost:8080. The image builds the app and serves the static files
 
 Open the **Data** page:
 
-- **Export backup** downloads `homekeep-backup-YYYY-MM-DD.json` with all tasks, completions and appliances.
+- **Export backup** downloads `hearthwise-backup-YYYY-MM-DD.json` with all tasks, completions and appliances.
 - **Import backup** checks the file and, after you confirm, replaces what is stored in this browser.
 - **Export .ics** downloads each task's next due date as an all-day event with a 9:00 reminder. Overdue tasks are placed on today. Re-export after marking tasks done; events keep stable IDs, so calendar apps that support updates will refresh them.
 
@@ -98,7 +98,7 @@ Built with React 19, TypeScript, Vite and plain CSS. Storage is a small IndexedD
 - [ ] More starter templates and translations
 - [ ] Optional sync between your own devices, without a central server
 
-Have an idea? [Open a feature request](https://github.com/sampleauto/homekeep/issues/new/choose).
+Have an idea? [Open a feature request](https://github.com/sampleauto/hearthwise/issues/new/choose).
 
 ## Contributing
 

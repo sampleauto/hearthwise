@@ -50,7 +50,7 @@ describe("buildCalendar", () => {
     const ics = buildCalendar([item()], "2025-06-15", now);
     expect(ics.startsWith("BEGIN:VCALENDAR\r\n")).toBe(true);
     expect(ics.endsWith("END:VCALENDAR\r\n")).toBe(true);
-    expect(ics).toContain("UID:task-abc@homekeep");
+    expect(ics).toContain("UID:task-abc@hearthwise");
     expect(ics).toContain("DTSTAMP:20250615T123456Z");
     expect(ics).toContain("DTSTART;VALUE=DATE:20250701");
     expect(ics).toContain("DTEND;VALUE=DATE:20250702");

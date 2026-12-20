@@ -24,7 +24,7 @@ export function DataView({ notify }: { notify(message: string): void }) {
   function exportJson() {
     const backup = createBackup(data, new Date());
     download(
-      `homekeep-backup-${todayISO()}.json`,
+      `hearthwise-backup-${todayISO()}.json`,
       JSON.stringify(backup, null, 2),
       "application/json",
     );
@@ -33,7 +33,7 @@ export function DataView({ notify }: { notify(message: string): void }) {
 
   function exportIcs() {
     const ics = buildCalendar(tasks, today, new Date());
-    download("homekeep-maintenance.ics", ics, "text/calendar");
+    download("hearthwise-maintenance.ics", ics, "text/calendar");
     notify("Calendar file downloaded");
   }
 
@@ -42,7 +42,7 @@ export function DataView({ notify }: { notify(message: string): void }) {
     try {
       const restored = parseBackup(await file.text());
       const summary = `${restored.tasks.length} tasks, ${restored.completions.length} completions and ${restored.appliances.length} appliances`;
-      if (!confirm(`Replace everything in Homekeep with this backup (${summary})?`)) return;
+      if (!confirm(`Replace everything in Hearthwise with this backup (${summary})?`)) return;
       await replaceAll(restored);
       notify("Backup restored");
     } catch (err) {
@@ -67,7 +67,7 @@ export function DataView({ notify }: { notify(message: string): void }) {
           <h2>Back up</h2>
           <p className="muted">
             Download all tasks, history and appliances as a JSON file. Keep it somewhere safe, or
-            use it to move Homekeep to another browser.
+            use it to move Hearthwise to another browser.
           </p>
           <button className="button primary" onClick={exportJson}>
             <Icon name="download" /> Export backup
@@ -78,7 +78,7 @@ export function DataView({ notify }: { notify(message: string): void }) {
           <Icon name="upload" size={22} />
           <h2>Restore</h2>
           <p className="muted">
-            Load a Homekeep backup file. This replaces what is currently stored here.
+            Load a Hearthwise backup file. This replaces what is currently stored here.
           </p>
           <input
             ref={fileInput}
@@ -123,7 +123,7 @@ export function DataView({ notify }: { notify(message: string): void }) {
           <button
             className="button danger"
             onClick={async () => {
-              if (confirm("Erase all Homekeep data from this browser? This can't be undone.")) {
+              if (confirm("Erase all Hearthwise data from this browser? This can't be undone.")) {
                 await replaceAll({ tasks: [], completions: [], appliances: [] });
                 notify("All data erased");
               }
