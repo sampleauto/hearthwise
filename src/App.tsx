@@ -1,15 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppliancesView } from "./components/AppliancesView";
 import { DataView } from "./components/DataView";
+import { ForecastView } from "./components/ForecastView";
 import { Icon, type IconName } from "./components/Icon";
 import { Modal } from "./components/Modal";
 import { TaskForm, TemplatePicker } from "./components/TaskForms";
 import { TasksView } from "./components/TasksView";
 import { useStore } from "./store";
 
-type Route = "tasks" | "appliances" | "data";
+type Route = "tasks" | "forecast" | "appliances" | "data";
 const ROUTES: { id: Route; label: string; icon: IconName }[] = [
   { id: "tasks", label: "Tasks", icon: "clipboard" },
+  { id: "forecast", label: "Forecast", icon: "chart" },
   { id: "appliances", label: "Appliances", icon: "box" },
   { id: "data", label: "Data", icon: "database" },
 ];
@@ -129,6 +131,8 @@ export default function App() {
           </div>
         ) : route === "data" ? (
           <DataView notify={notify} />
+        ) : route === "forecast" ? (
+          <ForecastView notify={notify} />
         ) : route === "appliances" ? (
           <AppliancesView notify={notify} />
         ) : isEmpty ? (

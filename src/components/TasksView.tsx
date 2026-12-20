@@ -273,6 +273,20 @@ function TaskDetail({
         )}
       </dl>
       {task.notes && <p className="notes">{task.notes}</p>}
+      {task.supplies.length > 0 && (
+        <div>
+          <h3 className="subheading">
+            <Icon name="cart" size={16} /> Supplies
+          </h3>
+          <ul className="chip-list" role="list">
+            {task.supplies.map((s) => (
+              <li key={s} className="chip">
+                {s}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <h3 className="subheading">
         <Icon name="history" size={16} /> History

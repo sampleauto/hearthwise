@@ -7,6 +7,7 @@ export interface TaskTemplate {
   area: Area;
   interval: Interval;
   notes: string;
+  supplies: string[];
 }
 
 export const TEMPLATES: readonly TaskTemplate[] = [
@@ -16,6 +17,7 @@ export const TEMPLATES: readonly TaskTemplate[] = [
     area: "HVAC",
     interval: { every: 3, unit: "month" },
     notes: "Check the filter size printed on the frame before buying. Monthly if you have pets.",
+    supplies: ["HVAC filter (check size)"],
   },
   {
     id: "smoke-test",
@@ -23,6 +25,7 @@ export const TEMPLATES: readonly TaskTemplate[] = [
     area: "Safety",
     interval: { every: 1, unit: "month" },
     notes: "Press and hold the test button on every detector until it sounds.",
+    supplies: [],
   },
   {
     id: "smoke-batteries",
@@ -30,6 +33,7 @@ export const TEMPLATES: readonly TaskTemplate[] = [
     area: "Safety",
     interval: { every: 1, unit: "year" },
     notes: "Replace the whole detector if it is more than 10 years old.",
+    supplies: ["Smoke detector batteries"],
   },
   {
     id: "water-heater-flush",
@@ -37,6 +41,7 @@ export const TEMPLATES: readonly TaskTemplate[] = [
     area: "Plumbing",
     interval: { every: 1, unit: "year" },
     notes: "Turn off power or gas first, then drain a few gallons to clear sediment.",
+    supplies: [],
   },
   {
     id: "dryer-vent",
@@ -44,6 +49,7 @@ export const TEMPLATES: readonly TaskTemplate[] = [
     area: "Appliances",
     interval: { every: 1, unit: "year" },
     notes: "Clean the duct all the way to the outside flap, not just the lint trap.",
+    supplies: [],
   },
   {
     id: "gutters",
@@ -51,6 +57,7 @@ export const TEMPLATES: readonly TaskTemplate[] = [
     area: "Exterior",
     interval: { every: 6, unit: "month" },
     notes: "Late spring and late fall work well. Check that downspouts drain freely.",
+    supplies: [],
   },
   {
     id: "fridge-water-filter",
@@ -58,6 +65,7 @@ export const TEMPLATES: readonly TaskTemplate[] = [
     area: "Appliances",
     interval: { every: 6, unit: "month" },
     notes: "Run a few liters of water through a new filter before drinking.",
+    supplies: ["Fridge water filter (check model)"],
   },
   {
     id: "gfci-test",
@@ -65,6 +73,7 @@ export const TEMPLATES: readonly TaskTemplate[] = [
     area: "Safety",
     interval: { every: 1, unit: "month" },
     notes: "Press TEST (power should cut), then RESET.",
+    supplies: [],
   },
   {
     id: "fire-extinguisher",
@@ -72,6 +81,7 @@ export const TEMPLATES: readonly TaskTemplate[] = [
     area: "Safety",
     interval: { every: 1, unit: "year" },
     notes: "The gauge needle should be in the green. Check the pin and hose too.",
+    supplies: [],
   },
   {
     id: "fridge-coils",
@@ -79,6 +89,7 @@ export const TEMPLATES: readonly TaskTemplate[] = [
     area: "Appliances",
     interval: { every: 1, unit: "year" },
     notes: "Unplug the fridge and vacuum the coils at the back or under the front grille.",
+    supplies: [],
   },
   {
     id: "outdoor-faucets",
@@ -86,6 +97,7 @@ export const TEMPLATES: readonly TaskTemplate[] = [
     area: "Plumbing",
     interval: { every: 1, unit: "year" },
     notes: "Shut off the inside valve, open the outside tap to drain, and disconnect hoses.",
+    supplies: [],
   },
   {
     id: "mower-service",
@@ -93,5 +105,6 @@ export const TEMPLATES: readonly TaskTemplate[] = [
     area: "Yard",
     interval: { every: 1, unit: "year" },
     notes: "Change the oil, sharpen the blade and replace the air filter before the season.",
+    supplies: ["Mower oil", "Air filter", "Spark plug"],
   },
 ];

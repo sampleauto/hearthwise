@@ -31,7 +31,7 @@ pnpm test:e2e   # first time: pnpm exec playwright install chromium
 
 ```
 src/
-  lib/          Pure logic: dates, recurrence, .ics, backup, templates (unit tested)
+  lib/          Pure logic: dates, recurrence, forecast, .ics, backup, templates (tested)
   components/   React views and forms
   store.tsx     App state, backed by IndexedDB
 e2e/            Playwright smoke test

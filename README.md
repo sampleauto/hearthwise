@@ -19,11 +19,16 @@ Never forget the furnace filter, the smoke detector test or the gutters again.
 
 - **Recurring tasks.** Give each task a name, an area (HVAC, Plumbing, Safety, Appliances, Exterior, Yard or Other), a repeat interval in days, weeks, months or years, and notes. Tasks are sorted by due date and marked **overdue**, **due soon** or **OK**.
 - **One-tap "done".** Log a completion with its date, an optional cost and a note. The next due date moves forward from the day you did it, and every task keeps its full history and total spent.
+- **See what's coming up.** A forecast shows the jobs due over the next 3, 6 or 12 months, the spending to expect, based on what each task cost you before, and a **shopping list** of the supplies those jobs need. Add a filter size or battery type to a task once, and it shows up on the list with how many you'll need. Copy the list into your notes before you head to the store.
 - **Starter templates.** Pick from common jobs on first run: HVAC filters, smoke detectors, water heater flush, dryer vent, gutters, fridge filter, GFCI outlets, fire extinguisher and more.
 - **Appliances.** Keep brand, model, serial number, purchase date, warranty end date, a manual link and notes together. Warranties that end within 60 days are flagged, and tasks can link to an appliance.
 - **Calendar reminders.** Export upcoming due dates as an `.ics` file that works in Google Calendar, Apple Calendar, Outlook and others.
 - **Backup and restore.** Export everything to a JSON file and import it on any browser.
 - **Pleasant to use.** Responsive, keyboard-friendly and screen-reader-friendly, with light and dark themes.
+
+<p align="center">
+  <img alt="The forecast view: expected spending by month and a shopping list of filters and batteries" src="docs/forecast-light.png" width="800" />
+</p>
 
 ## Your data stays local
 
@@ -69,6 +74,8 @@ Open the **Data** page:
 - A task's next due date is its **latest completion plus its interval**. A task that was never done is due on its first due date.
 - Month and year intervals keep the day of the month, clamped to the end of shorter months: done on Jan 31 with a monthly interval means due on Feb 28 (Feb 29 in a leap year). A yearly task done on Feb 29 is next due on Feb 28.
 - A task is **due soon** within about a fifth of its interval before the due date (between 1 and 14 days).
+
+The forecast assumes each job is done on its due date, estimates its cost as the average of the last three logged costs, and leaves out tasks that have no cost logged yet.
 
 This logic lives in pure modules in [`src/lib`](src/lib) with thorough unit tests.
 

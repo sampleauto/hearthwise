@@ -55,6 +55,13 @@ export function buildSampleData(today: ISODate, makeId: () => string, now: Date)
     ["gfci-test", 12, null, null],
   ];
 
+  // Specific part numbers, as a user would fill them in.
+  const supplies: Record<string, string[]> = {
+    "hvac-filter": ["16x25x1 MERV 11 filter"],
+    "fridge-water-filter": ["LT1000P water filter"],
+    "smoke-batteries": ["9V batteries (4-pack)"],
+  };
+
   const tasks: Task[] = [];
   const completions: Completion[] = [];
   for (const [templateId, daysAgo, linked, cost] of plan) {
@@ -66,6 +73,7 @@ export function buildSampleData(today: ISODate, makeId: () => string, now: Date)
       interval: template.interval,
       startDate: today,
       notes: template.notes,
+      supplies: supplies[templateId] ?? template.supplies,
       applianceId: linked?.id ?? null,
       templateId,
       createdAt,

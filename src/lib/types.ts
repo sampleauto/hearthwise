@@ -20,6 +20,8 @@ export interface Task {
   /** Due date until the first completion is logged. */
   startDate: ISODate;
   notes: string;
+  /** Things to buy before doing the task, one item per entry. */
+  supplies: string[];
   applianceId: string | null;
   templateId: string | null;
   createdAt: string;

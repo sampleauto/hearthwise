@@ -52,6 +52,15 @@ function optionalString(obj: Raw, key: string): string {
   return typeof value === "string" ? value : "";
 }
 
+function optionalStringList(obj: Raw, key: string, where: string): string[] {
+  const value = obj[key];
+  if (value === undefined || value === null) return [];
+  if (!Array.isArray(value) || value.some((v) => typeof v !== "string")) {
+    throw new BackupError(`${where}: "${key}" must be a list of text.`);
+  }
+  return value.map((v: string) => v.trim()).filter(Boolean);
+}
+
 function optionalDate(obj: Raw, key: string, where: string): string | null {
   const value = obj[key];
   if (value === undefined || value === null || value === "") return null;
@@ -81,6 +90,7 @@ function parseTask(raw: unknown, index: number): Task {
     interval: { every, unit },
     startDate: requireDate(raw, "startDate", where),
     notes: optionalString(raw, "notes"),
+    supplies: optionalStringList(raw, "supplies", where),
     applianceId: typeof raw.applianceId === "string" ? raw.applianceId : null,
     templateId: typeof raw.templateId === "string" ? raw.templateId : null,
     createdAt: optionalString(raw, "createdAt") || new Date(0).toISOString(),

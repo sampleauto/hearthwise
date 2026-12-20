@@ -76,7 +76,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     db.loadAll()
       .then((loaded) => {
-        setData(loaded);
+        // Records saved before a field existed get its default.
+        setData({
+          ...loaded,
+          tasks: loaded.tasks.map((t) => ({ ...t, supplies: t.supplies ?? [] })),
+        });
         setReady(true);
       })
       .catch((err: unknown) => {

@@ -28,6 +28,7 @@ export function TaskForm({ task, onDone }: TaskFormProps) {
   const [startDate, setStartDate] = useState<ISODate>(task?.startDate ?? today);
   const [applianceId, setApplianceId] = useState(task?.applianceId ?? "");
   const [notes, setNotes] = useState(task?.notes ?? "");
+  const [supplies, setSupplies] = useState((task?.supplies ?? []).join("\n"));
   const [error, setError] = useState<string | null>(null);
 
   const everyNum = Number(every);
@@ -51,6 +52,10 @@ export function TaskForm({ task, onDone }: TaskFormProps) {
       interval: { every: everyNum, unit },
       startDate,
       notes: notes.trim(),
+      supplies: supplies
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean),
       applianceId: applianceId || null,
       templateId: task?.templateId ?? null,
       createdAt: task?.createdAt ?? new Date().toISOString(),
@@ -154,6 +159,20 @@ export function TaskForm({ task, onDone }: TaskFormProps) {
             </option>
           ))}
         </select>
+      </label>
+
+      <label className="field">
+        <span>Supplies to buy (one per line)</span>
+        <textarea
+          value={supplies}
+          onChange={(e) => setSupplies(e.target.value)}
+          rows={2}
+          placeholder={"e.g. 16x25x1 MERV 11 filter"}
+          aria-describedby={`${id}-supplies-hint`}
+        />
+        <small id={`${id}-supplies-hint`} className="hint">
+          These show up on the shopping list in Forecast before the task is due.
+        </small>
       </label>
 
       <label className="field">
@@ -300,6 +319,7 @@ export function TemplatePicker({ onDone }: { onDone(): void }) {
       interval: t.interval,
       startDate: today,
       notes: t.notes,
+      supplies: t.supplies,
       applianceId: null,
       templateId: t.id,
       createdAt,
